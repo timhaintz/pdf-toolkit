@@ -148,13 +148,12 @@ and runs the same checks against that installed artifact.
 The runner uses the installed macOS VS Code application when available, or the
 official test runner downloads a stable VS Code build. Override the executable
 with `PDF_TOOLKIT_VSCODE_EXECUTABLE` if necessary. On Linux with no display, use
-`xvfb-run -a npm run test:integration -- --packaged`. CI runs these checks on
-Linux and Windows, in addition to lint, Node tests, packaging, and dependency
-audit. Both operating systems run source and installed-package integration on
-the latest stable and minimum supported VS Code, reusing the same VSIX. The
-Windows job downloads and starts real VS Code, installs the local
-VSIX, and verifies rendered image dimensions and colors. It runs on a
-GitHub-hosted machine, so contributors do not need their own Windows computer.
+`xvfb-run -a npm run test:integration -- --packaged`.
+
+CI runs lint, Node tests, the dependency audit, and VSIX packaging on Linux,
+Windows, and macOS. Each job tests the source and installed extension on both
+the latest stable and minimum supported VS Code releases, reusing the same VSIX
+for both versions. Linux uses `xvfb-run`. Windows and macOS run VS Code directly.
 
 To check a particular supported VS Code release, select it explicitly, for example:
 
@@ -320,9 +319,9 @@ the measured control widths, rather than a fixed viewport breakpoint alone.
 The automated suite establishes startup and rendering/export behavior; it does
 not replace checking all toolbar interactions, representative large PDFs, chat
 integration, and your supported operating systems and VS Code versions.
-macOS rendering has local automated coverage; the CI matrix checks Linux and
-Windows source and installed-VSIX rendering. Confirm both CI jobs pass on the
-release commit. Computer-use visual and Copilot checks were performed on macOS.
+Confirm that all three CI validation jobs pass on the release commit for source
+and installed-VSIX rendering on Linux, Windows, and macOS. Computer-use visual
+and Copilot checks were performed on macOS.
 Test the final versioned VSIX before publishing. When only the version, changelog,
 and release documentation change after functional QA, rerun packaged integration
 and confirm the compiled runtime and PDF.js assets match the manually tested
