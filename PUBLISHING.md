@@ -182,9 +182,9 @@ and check startup and the affected feature before recording the release as publi
 6. Review the PR and final-head CI, then merge the approved release changes. From clean, synced `main`, preserve the previous VSIX, run `npm run package:vsix`, and run `npm run test:integration -- --packaged` to verify source and the actual distributable. These commands do not publish.
 7. Record and retain the exact tested artifact, then manually update the existing Marketplace extension using [section 6](#manual-update-default). Verify publication separately after upload.
 
-The GitHub Actions workflows run Linux/Windows validation, package integration,
-and CodeQL on PRs and `main`.
-They do not publish to the VS Code Marketplace. Publishing is a separate,
+GitHub Actions runs validation and package integration on Linux, Windows, and
+macOS for PRs and `main`. A separate workflow runs CodeQL.
+Neither workflow publishes to the VS Code Marketplace. Publishing is a separate,
 authenticated step; merging a PR or pushing to `main` alone does not release it.
 
 Keep the previously released VSIX available. If the new release needs to be
